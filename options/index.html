@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>AEM Environment Favicon - Settings</title>
+        <link rel="stylesheet" href="css/uikit.css">
+        <link rel="stylesheet" href="css/options.css">
+    </head>
+    <body>
+        <div class="settings uk-padding">
+            <header class="header">
+                <img src="/lib/icons/swap-fav.svg" data-header-preview alt="" class="header__logo">
+                <div>
+                    <h1 class="header__heading">
+                        <span data-manifest="name"></span> - Settings
+                        <small data-prefix=" v" data-manifest="version"></small>
+                    </h1>
+                    <p data-manifest="description"></p>
+                </div>
+            </header>
+            <nav class="settings__navigation">
+                <ul class="settings__navigation-list uk-nav-default uk-nav" id="section-menu">
+                    <li class="settings__navigation-item">
+                        <a class="settings__navigation-link" href="#section-environments" aria-current="true">Environments</a>
+                    </li>
+                    <li class="settings__navigation-item">
+                        <a class="settings__navigation-link" href="#section-template" aria-current="false">Template</a>
+                    </li>
+                    <li class="settings__navigation-item" id="sectionAboutNavItem">
+                        <a class="settings__navigation-link" href="#section-about" aria-current="false">About and Help</a>
+                    </li>
+                </ul>
+                <p class="save-status" id="save-status" role="status"></p>
+            </nav>
+            <main class="main">
+                <form class="settings__form" id="settings-form">
+                    <fieldset id="section-environments" class="settings__section uk-fieldset" aria-hidden="false">
+                        <legend class="uk-legend">Environments</legend>
+                        <p>
+                            The favicon is applied when the page's host + path contains any of the
+                            "URL contains" values (comma separated), e.g. <code>e554210</code> or
+                            <code>/editor.html/</code>. The first matching environment wins, so order matters.
+                            Colours can be any CSS colour (<code>darkred</code>, <code>#c00</code>, ...).
+                        </p>
+                        <table class="data uk-table uk-table-small">
+                            <colgroup>
+                                <col style="width: 48px;">
+                                <col style="width: 36%;">
+                                <col style="width: 14%;">
+                                <col style="width: 18%;">
+                                <col style="width: 18%;">
+                                <col style="width: 120px;">
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th aria-label="Preview"></th>
+                                    <th>URL contains</th>
+                                    <th>Label</th>
+                                    <th>Background colour</th>
+                                    <th>Text colour</th>
+                                    <th aria-label="Actions"></th>
+                                </tr>
+                            </thead>
+                            <tbody data-rows></tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="5" class="uk-text-right">
+                                        <button type="button" data-add-row class="uk-button uk-button-secondary uk-button-small">Add environment</button>
+                                    </td>
+                                    </tr>
+                            </tfoot>
+                        </table>
+                    </fieldset>
+
+                    <fieldset id="section-template" class="settings__section uk-fieldset" aria-hidden="true">
+                        <legend class="uk-legend">Template</legend>
+                        <p>
+                            The SVG used for the favicon. Placeholders:
+                            <code>{{label}}</code> <code>{{bgColor}}</code> <code>{{textColor}}</code>
+                            <code>{{fontSize}}</code> (30px / 26px / 20px for 1 / 2 / 3+ character labels).
+                        </p>
+                        <textarea class="uk-textarea" data-template rows="12" spellcheck="false" aria-label="SVG template"></textarea>
+                        <p class="template__error" data-template-error role="alert"></p>
+                        <div class="template__previews" data-template-previews></div>
+                        <p>
+                            <button type="button" data-reset-template class="uk-button uk-button-default">Reset to default</button>
+                        </p>
+                    </fieldset>
+
+                    <fieldset id="section-about" class="settings__section uk-fieldset" aria-hidden="true">
+                        <legend class="uk-legend">About and Help</legend>
+                        <p>
+                            <span data-manifest="name"></span>
+                            version: <strong data-manifest="version"></strong>
+                        </p>
+                        <p data-manifest="description"></p>
+                        <hr>
+                        <h3>How it works</h3>
+                        <p>
+                            On every page the extension checks the page's host + path against the "URL contains"
+                            values in <a href="#section-environments" data-section-link>Environments</a>. The first
+                            environment that matches is rendered into the SVG
+                            <a href="#section-template" data-section-link>Template</a> and used as the page's favicon.
+                            The Adobe Experience Manager logo in the author UI is swapped as well.
+                        </p>
+                        <h3>Import / export settings</h3>
+                        <p>
+                            Click "Get current settings" to view your settings as JSON. You can download them as a
+                            file, or edit/paste JSON here and click Save to replace your current settings.
+                        </p>
+                        <h3>Troubleshooting</h3>
+                        <p>
+                            If the favicon isn't changing, check that the environment's "URL contains" value appears in
+                            the page URL and that no environment above it matches first. If the template has stopped
+                            working, use "Reset to default" in the Template section.
+                        </p>
+                        <div>
+                            <textarea placeholder="JSON" id="settings-as-string-input" class="uk-textarea" rows="12"
+                                      spellcheck="false" aria-labelledby="current-storage-button"></textarea>
+                            <p class="settings-json__message" data-settings-json-message role="status"></p>
+                            <p>
+                                <button type="button" class="uk-button uk-button-default" id="current-storage-button" data-view-settings>Get current settings</button>
+                                <button type="button" disabled class="uk-button uk-button-default" data-save-settings>Save</button>
+                                <button type="button" disabled class="uk-button uk-button-default" data-download-settings>Download</button>
+                            </p>
+                        </div>
+                    </fieldset>
+                </form>
+            </main>
+        </div>
+
+        <template id="environment-row">
+            <tr>
+                <td><img data-preview class="favicon-preview" width="32" height="32" alt=""></td>
+                <td><input aria-label="URL contains" class="uk-input" data-field="matches" type="text"></td>
+                <td><input aria-label="Label" class="uk-input" data-field="label" type="text" maxlength="4"></td>
+                <td><input aria-label="Background colour" class="uk-input" data-field="bgColor" type="text"></td>
+                <td><input aria-label="Text colour" class="uk-input" data-field="textColor" type="text"></td>
+                <td class="row-actions">
+                    <button type="button" class="uk-icon-button" data-move="-1" title="Move up" aria-label="Move up">&#8593;</button>
+                    <button type="button" class="uk-icon-button" data-move="1" title="Move down" aria-label="Move down">&#8595;</button>
+                    <button type="button" class="uk-icon-button uk-icon-button--delete" data-remove-row title="Delete this environment" aria-label="Delete this environment">
+                        <svg width="24" height="24" viewBox="0 0 24 24" role="presentation"><use href="#TrashCan" /></svg>
+                    </button>
+                </td>
+            </tr>
+        </template>
+
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" hidden>
+            <symbol id="TrashCan" width="100%" height="100%" viewBox="0 0 24 24">
+                <path d="M 10 2 L 9 3 L 4 3 L 4 5 L 5 5 L 5 20 C 5 20.522222 5.1913289 21.05461 5.5683594 21.431641 C 5.9453899 21.808671 6.4777778 22 7 22 L 17 22 C 17.522222 22 18.05461 21.808671 18.431641 21.431641 C 18.808671 21.05461 19 20.522222 19 20 L 19 5 L 20 5 L 20 3 L 15 3 L 14 2 L 10 2 z M 7 5 L 17 5 L 17 20 L 7 20 L 7 5 z M 9 7 L 9 18 L 11 18 L 11 7 L 9 7 z M 13 7 L 13 18 L 15 18 L 15 7 L 13 7 z"></path>
+            </symbol>
+        </svg>
+        <script src="../lib/defaults.js"></script>
+        <script src="../lib/favicon.js"></script>
+        <script src="js/options.js"></script>
+    </body>
+</html>
