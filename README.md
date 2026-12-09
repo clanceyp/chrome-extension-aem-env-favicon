@@ -12,12 +12,16 @@ page's favicon.
 
 ## Settings
 
-Click the toolbar icon to open the settings page. It has two sections:
+Click the toolbar icon to open the settings page. It has three sections:
 
 - **Environments**: "URL contains" values (comma separated), a label, a background colour and a
   text colour. Rows can be reordered because the first match wins.
 - **Template**: the SVG template, with placeholders `{{label}}`, `{{bgColor}}`, `{{textColor}}`
   and `{{fontSize}}`.
+- **Script**: a JavaScript snippet added to matching pages. Its `onDOMContentLoaded(env)` function
+  is called with the matched environment (`matches`, `label`, `bgColor`, `textColor`) plus `svg`,
+  the generated favicon SVG, e.g. `console.log(env.label)`. It runs in the page, so a strict page
+  Content Security Policy can block it.
 
 Settings save automatically to `chrome.storage.local`, and open tabs update without a reload.
 
