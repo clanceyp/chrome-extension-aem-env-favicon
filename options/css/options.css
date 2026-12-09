@@ -81,6 +81,7 @@ fieldset:has([aria-invalid="true"]) legend {
 }
 .favicon-preview {
     display: block;
+    max-width: unset;
 }
 .row-actions {
     white-space: nowrap;
