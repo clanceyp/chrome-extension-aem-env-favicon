@@ -6,7 +6,7 @@ author UI header.
 
 ## How it works
 
-The content script compares the page's `host + path` with each environment's "URL contains"
+The content script compares the page's host with each environment's "URL contains"
 values. The first environment that matches is rendered into the SVG template and set as the
 page's favicon.
 

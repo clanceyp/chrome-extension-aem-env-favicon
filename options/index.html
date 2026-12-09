@@ -40,7 +40,7 @@
                     <fieldset id="section-environments" class="settings__section uk-fieldset" aria-hidden="false">
                         <legend class="uk-legend">Environments</legend>
                         <p>
-                            The favicon is applied when the page's host + path contains any of the
+                            The favicon is applied when the page's host contains any of the
                             "URL contains" values (comma separated), e.g. the environment ID <code>e000000</code>. 
                             The first matching environment wins, so order matters.
                             Colours can be any CSS colour (<code>darkred</code>, <code>#c00</code>, ...).
@@ -115,7 +115,7 @@
                         <hr>
                         <h3>How it works</h3>
                         <p>
-                            On every page the extension checks the page's host + path against the "URL contains"
+                            On every page the extension checks the page's host against the "URL contains"
                             values in <a href="#section-environments" data-section-link>Environments</a>. The first
                             environment that matches is rendered into the
                             <a href="#section-template" data-section-link>SVG favicon</a> and used as the page's favicon.
