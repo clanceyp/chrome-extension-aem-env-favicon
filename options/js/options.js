@@ -164,13 +164,6 @@
         saveDebounced();
     });
 
-    form.querySelector("[data-reset-script]").addEventListener("click", () => {
-        if (confirm("Replace the current script with the default?")) {
-            scriptEl.value = settings.script = defaults().script;
-            save();
-        }
-    });
-
     // ---- about: view / save / download settings JSON (same pattern as URL Blender) ----
     const jsonEl = document.getElementById("settings-as-string-input");
     const jsonMessage = form.querySelector("[data-settings-json-message]");
