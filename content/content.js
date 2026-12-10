@@ -1,18 +1,38 @@
 (async () => {
-    const { storageKey, defaults, urlTarget, findEnvironment, renderSvg, toDataUrl, loadSettings } = AemEnvFavicon;
+    const { storageKey, defaults, urlTarget, findEnvironment, renderSvg, isDefaultScript, toDataUrl, loadSettings } = AemEnvFavicon;
     const MARKER = "data-aem-env-favicon";
     const AEM_LOGO = 'img[alt="Adobe Experience Manager"]';
 
     let settings = await loadSettings();
     let target = null;
     let href = null;
+    let scriptRun = false;
 
     // Work out which environment (if any) the current URL belongs to and build its icon.
     function update() {
         target = urlTarget(location);
         const env = findEnvironment(settings.environments, target);
-        href = env ? toDataUrl(renderSvg(settings.template, env)) : null;
+        const svg = env ? renderSvg(settings.template, env) : null;
+        href = svg ? toDataUrl(svg) : null;
         apply();
+        if (env) {
+            runUserScript({ ...env, svg });
+        }
+    }
+
+    // Runs the user's script once per page load, in the page's own context (subject to the page's CSP).
+    function runUserScript(env) {
+        if (scriptRun || isDefaultScript(settings.script)) {
+            return;
+        }
+        scriptRun = true;
+        const script = document.createElement("script");
+        script.textContent = `(() => {
+${settings.script}
+;if (typeof onDOMContentLoaded === "function") { onDOMContentLoaded(${JSON.stringify(env)}); }
+})();`;
+        (document.head || document.documentElement).append(script);
+        script.remove();
     }
 
     // Idempotent: only touches the DOM when something differs, so it is safe to call from the observer.

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "AEM Environment Favicon",
   "short_name": "AEM Env Favicon",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Replaces the favicon on AEM environments with a labelled SVG badge so you can tell environments apart at a glance.",
   "permissions": ["storage"],
   "background": {

@@ -24,7 +24,10 @@
                         <a class="settings__navigation-link" href="#section-environments" aria-current="true">Environments</a>
                     </li>
                     <li class="settings__navigation-item">
-                        <a class="settings__navigation-link" href="#section-template" aria-current="false">Template</a>
+                        <a class="settings__navigation-link" href="#section-template" aria-current="false">SVG favicon</a>
+                    </li>
+                    <li class="settings__navigation-item">
+                        <a class="settings__navigation-link" href="#section-script" aria-current="false">Script</a>
                     </li>
                     <li class="settings__navigation-item" id="sectionAboutNavItem">
                         <a class="settings__navigation-link" href="#section-about" aria-current="false">About and Help</a>
@@ -37,7 +40,7 @@
                     <fieldset id="section-environments" class="settings__section uk-fieldset" aria-hidden="false">
                         <legend class="uk-legend">Environments</legend>
                         <p>
-                            The favicon is applied when the page's host + path contains any of the
+                            The favicon is applied when the page's host contains any of the
                             "URL contains" values (comma separated), e.g. the environment ID <code>e000000</code>. 
                             The first matching environment wins, so order matters.
                             Colours can be any CSS colour (<code>darkred</code>, <code>#c00</code>, ...).
@@ -73,7 +76,7 @@
                     </fieldset>
 
                     <fieldset id="section-template" class="settings__section uk-fieldset" aria-hidden="true">
-                        <legend class="uk-legend">Template</legend>
+                        <legend class="uk-legend">SVG favicon</legend>
                         <p>
                             The SVG used for the favicon. Placeholders:
                             <code>{{label}}</code> <code>{{bgColor}}</code> <code>{{textColor}}</code>
@@ -87,6 +90,21 @@
                         </p>
                     </fieldset>
 
+                    <fieldset id="section-script" class="settings__section uk-fieldset" aria-hidden="true">
+                        <legend class="uk-legend">Script</legend>
+                        <p>
+                            JavaScript added to every page that matches an environment. Once the page has loaded,
+                            <code>onDOMContentLoaded(env)</code> is called with the matched environment:
+                            <code>env.matches</code> <code>env.label</code> <code>env.bgColor</code>
+                            <code>env.textColor</code> and <code>env.svg</code> (the generated favicon SVG).
+                            For example <code>console.log(env.label);</code>
+                        </p>
+                        <p>
+                            <small>The script runs in the page itself, so pages with a strict Content Security Policy may block it.</small>
+                        </p>
+                        <textarea class="uk-textarea" data-script rows="12" spellcheck="false" aria-label="JavaScript snippet"></textarea>
+                    </fieldset>
+
                     <fieldset id="section-about" class="settings__section uk-fieldset" aria-hidden="true">
                         <legend class="uk-legend">About and Help</legend>
                         <p>
@@ -97,10 +115,10 @@
                         <hr>
                         <h3>How it works</h3>
                         <p>
-                            On every page the extension checks the page's host + path against the "URL contains"
+                            On every page the extension checks the page's host against the "URL contains"
                             values in <a href="#section-environments" data-section-link>Environments</a>. The first
-                            environment that matches is rendered into the SVG
-                            <a href="#section-template" data-section-link>Template</a> and used as the page's favicon.
+                            environment that matches is rendered into the
+                            <a href="#section-template" data-section-link>SVG favicon</a> and used as the page's favicon.
                             The Adobe Experience Manager logo in the author UI is swapped as well.
                         </p>
                         <h3>Import / export settings</h3>
@@ -112,7 +130,7 @@
                         <p>
                             If the favicon isn't changing, check that the environment's "URL contains" value appears in
                             the page URL and that no environment above it matches first. If the template has stopped
-                            working, use "Reset to default" in the Template section.
+                            working, use "Reset to default" in the SVG favicon section.
                         </p>
                         <div>
                             <textarea placeholder="JSON" id="settings-as-string-input" class="uk-textarea" rows="12"

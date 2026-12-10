@@ -108,7 +108,8 @@ fieldset:has([aria-invalid="true"]) legend {
 }
 
 /* template */
-.uk-textarea[data-template] {
+.uk-textarea[data-template],
+.uk-textarea[data-script] {
     background-color: #353535;
     color: #f7f7b5;
     font-family: Consolas, monaco, monospace;
