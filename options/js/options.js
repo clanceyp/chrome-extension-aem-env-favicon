@@ -8,7 +8,6 @@
     const templateEl = form.querySelector("[data-template]");
     const templateError = form.querySelector("[data-template-error]");
     const templatePreviews = form.querySelector("[data-template-previews]");
-    const scriptEl = form.querySelector("[data-script]");
     const statusEl = document.getElementById("save-status");
     const headerPreview = document.querySelector("[data-header-preview]");
 
@@ -158,12 +157,6 @@
         }
     });
 
-    // ---- script ----
-    scriptEl.addEventListener("input", () => {
-        settings.script = scriptEl.value;
-        saveDebounced();
-    });
-
     // ---- about: view / save / download settings JSON (same pattern as URL Blender) ----
     const jsonEl = document.getElementById("settings-as-string-input");
     const jsonMessage = form.querySelector("[data-settings-json-message]");
@@ -198,10 +191,7 @@
                 textColor: String(env.textColor ?? "")
             };
         });
-        if (data.script !== undefined && typeof data.script !== "string") {
-            throw new Error("\"script\" must be a string.");
-        }
-        return { template: data.template, environments, script: data.script ?? defaults().script };
+        return { template: data.template, environments };
     }
 
     function setJsonState(message = "", invalid = false) {
@@ -234,7 +224,6 @@
         }
         await save();
         templateEl.value = settings.template;
-        scriptEl.value = settings.script;
         templateError.textContent = "";
         templateEl.setAttribute("aria-invalid", "false");
         renderRows();
@@ -287,7 +276,6 @@
         el.textContent = manifest[el.dataset.manifest] || "";
     });
     templateEl.value = settings.template;
-    scriptEl.value = settings.script;
     renderRows();
     if (location.hash) {
         showSection(location.hash.slice(1));

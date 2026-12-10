@@ -26,9 +26,6 @@
                     <li class="settings__navigation-item">
                         <a class="settings__navigation-link" href="#section-template" aria-current="false">SVG favicon</a>
                     </li>
-                    <li class="settings__navigation-item">
-                        <a class="settings__navigation-link" href="#section-script" aria-current="false">Script</a>
-                    </li>
                     <li class="settings__navigation-item" id="sectionAboutNavItem">
                         <a class="settings__navigation-link" href="#section-about" aria-current="false">About and Help</a>
                     </li>
@@ -88,21 +85,6 @@
                         <p>
                             <button type="button" data-reset-template class="uk-button uk-button-default">Reset to default</button>
                         </p>
-                    </fieldset>
-
-                    <fieldset id="section-script" class="settings__section uk-fieldset" aria-hidden="true">
-                        <legend class="uk-legend">Script</legend>
-                        <p>
-                            JavaScript added to every page that matches an environment. Once the page has loaded,
-                            <code>onDOMContentLoaded(env)</code> is called with the matched environment:
-                            <code>env.matches</code> <code>env.label</code> <code>env.bgColor</code>
-                            <code>env.textColor</code> and <code>env.svg</code> (the generated favicon SVG).
-                            For example <code>console.log(env.label);</code>
-                        </p>
-                        <p>
-                            <small>The script runs in the page itself, so pages with a strict Content Security Policy may block it.</small>
-                        </p>
-                        <textarea class="uk-textarea" data-script rows="12" spellcheck="false" aria-label="JavaScript snippet"></textarea>
                     </fieldset>
 
                     <fieldset id="section-about" class="settings__section uk-fieldset" aria-hidden="true">
