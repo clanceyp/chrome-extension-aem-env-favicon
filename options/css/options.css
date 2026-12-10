@@ -145,6 +145,9 @@ fieldset:has([aria-invalid="true"]) legend {
 #settings-as-string-input[aria-invalid="true"] + .settings-json__message {
     color: red;
 }
+.settings__form p {
+    max-width: 720px;
+}
 
 @media screen and (min-width: 800px) {
     [id="sectionAboutNavItem"] {
