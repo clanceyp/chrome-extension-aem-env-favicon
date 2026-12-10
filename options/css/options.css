@@ -108,8 +108,7 @@ fieldset:has([aria-invalid="true"]) legend {
 }
 
 /* template */
-.uk-textarea[data-template],
-.uk-textarea[data-script] {
+.uk-textarea[data-template] {
     background-color: #353535;
     color: #f7f7b5;
     font-family: Consolas, monaco, monospace;
@@ -145,6 +144,9 @@ fieldset:has([aria-invalid="true"]) legend {
 }
 #settings-as-string-input[aria-invalid="true"] + .settings-json__message {
     color: red;
+}
+.settings__form p {
+    max-width: 720px;
 }
 
 @media screen and (min-width: 800px) {
